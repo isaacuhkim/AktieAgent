@@ -1,0 +1,12 @@
+{
+  "demo": true,
+  "note": "Fictional sample portfolio for initial demo mode. Editing saves to DATA_DIR/portfolio.json.",
+  "holdings": [
+    { "symbol": "AAPL", "shares": 25, "avgCost": 182.5, "notes": "Sample tech holding" },
+    { "symbol": "MSFT", "shares": 15, "avgCost": 395.0, "notes": "Sample cloud holding" },
+    { "symbol": "NVDA", "shares": 40, "avgCost": 108.0, "notes": "Sample semiconductor holding" },
+    { "symbol": "JPM", "shares": 20, "avgCost": 198.25, "notes": "Sample financials holding" },
+    { "symbol": "XOM", "shares": 30, "avgCost": 114.4, "notes": "Sample energy holding" },
+    { "symbol": "TLT", "shares": 35, "avgCost": 92.8, "notes": "Sample treasury ETF" }
+  ]
+}

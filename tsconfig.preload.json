@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "outDir": "dist/preload-tmp",
+    "rootDir": "electron",
+    "lib": ["ES2022", "DOM"],
+    "types": ["node"]
+  },
+  "include": ["electron/preload.ts"]
+}

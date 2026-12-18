@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build & packaging outputs
+dist/
+out/
+release/
+
+# Environment & secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# User data (keep data/sample/)
+data/*
+!data/sample/
+!data/sample/**
+*.db
+*.sqlite
+*.sqlite3
+portfolio.json
+secrets.enc.json
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

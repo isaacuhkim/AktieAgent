@@ -1,0 +1,11 @@
+title = "Gitleaks configuration for Stock Terminal"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow sample placeholder data and example env files"
+paths = [
+  '''^\.env\.example$''',
+  '''^data/sample/''',
+]

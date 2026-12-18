@@ -1,0 +1,38 @@
+appId: com.stockterminal.app
+productName: Stock Terminal
+directories:
+  output: release
+files:
+  - dist/core/**/*
+  - dist/server/**/*
+  - dist/electron/**/*
+  - dist/web/**/*
+  - package.json
+  - "!node_modules/**/*"
+  - "node_modules/**/*"
+  - "!**/*.map"
+  - "!**/.env*"
+  - "!data/*"
+extraResources:
+  - from: data/sample/portfolio.example.json
+    to: data/sample/portfolio.example.json
+asar: true
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+mac:
+  category: public.app-category.finance
+  identity: null
+  target:
+    - target: dmg
+linux:
+  category: Finance
+  target:
+    - target: AppImage
+      arch:
+        - x64

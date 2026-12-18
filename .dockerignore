@@ -1,0 +1,30 @@
+# VCS & dependencies
+.git/
+.gitignore
+node_modules/
+
+# Build & desktop packaging outputs
+dist/
+out/
+release/
+
+# Environment & secrets
+.env
+.env.*
+
+# User data & databases (never bake user data into image)
+data/*
+!data/sample/
+!data/sample/**
+*.db
+*.sqlite
+*.sqlite3
+portfolio.json
+secrets.enc.json
+
+# Logs & OS files
+logs/
+*.log
+.DS_Store
+Thumbs.db
+prompt.txt

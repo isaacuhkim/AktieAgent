@@ -1,0 +1,19 @@
+services:
+  terminal:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3000
+      - DATA_DIR=/data
+      # Optional free FRED API key passed at runtime from host shell (never committed)
+      - FRED_API_KEY=${FRED_API_KEY:-}
+    volumes:
+      - terminal_data:/data
+    restart: unless-stopped
+
+volumes:
+  terminal_data:
