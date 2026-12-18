@@ -25,6 +25,8 @@ secrets.enc.json
 # Logs & OS files
 logs/
 *.log
+build-cache-log.md
+perf-profile-dump.md
 .DS_Store
 Thumbs.db
 prompt.txt

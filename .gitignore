@@ -25,6 +25,8 @@ secrets.enc.json
 logs/
 *.log
 npm-debug.log*
+build-cache-log.md
+perf-profile-dump.md
 
 # OS & editor files
 .DS_Store
