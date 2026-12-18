@@ -1,7 +1,12 @@
 import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
 import net from 'node:net';
 import http from 'node:http';
 import process from 'node:process';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
 
 function getFreePort() {
   return new Promise((resolve, reject) => {
@@ -31,6 +36,47 @@ function runSyncLike(cmd, args, env = process.env) {
   });
 }
 
+async function ensureElectronBinary() {
+  const electronDir = path.resolve('node_modules/electron');
+  const pathTxt = path.join(electronDir, 'path.txt');
+  const distDir = path.join(electronDir, 'dist');
+
+  if (fs.existsSync(pathTxt)) {
+    const rel = fs.readFileSync(pathTxt, 'utf-8').trim();
+    if (rel && fs.existsSync(path.join(distDir, rel))) {
+      return;
+    }
+  }
+
+  // Workaround for npm 11 allowScripts skipping postinstall and Node 24+/26
+  // stream stall inside electron's legacy extract-zip/get-stream on macOS symlinks.
+  console.log('[dev] Electron binary missing or incomplete; extracting verified artifact...');
+  const pkg = JSON.parse(fs.readFileSync(path.join(electronDir, 'package.json'), 'utf-8'));
+  const checksums = JSON.parse(fs.readFileSync(path.join(electronDir, 'checksums.json'), 'utf-8'));
+  const { downloadArtifact } = require('@electron/get');
+
+  const zipPath = await downloadArtifact({
+    version: pkg.version,
+    artifactName: 'electron',
+    checksums,
+    platform: process.platform,
+    arch: process.arch,
+  });
+
+  fs.rmSync(distDir, { recursive: true, force: true });
+  fs.mkdirSync(distDir, { recursive: true });
+
+  if (process.platform === 'darwin') {
+    await runSyncLike('/usr/bin/ditto', ['-x', '-k', zipPath, distDir]);
+    fs.writeFileSync(pathTxt, 'Electron.app/Contents/MacOS/Electron');
+  } else {
+    const extract = require('extract-zip');
+    await extract(zipPath, { dir: distDir });
+    const bin = process.platform === 'win32' ? 'electron.exe' : 'electron';
+    fs.writeFileSync(pathTxt, bin);
+  }
+}
+
 function waitForUrl(url, timeoutMs = 30000) {
   const start = Date.now();
   return new Promise((resolve, reject) => {
@@ -53,6 +99,8 @@ function waitForUrl(url, timeoutMs = 30000) {
 }
 
 async function main() {
+  await ensureElectronBinary();
+
   console.log('[dev] Compiling TypeScript for core, server, and Electron...');
   await runSyncLike('npm', ['run', 'build:node']);
   await runSyncLike('npm', ['run', 'build:preload']);
